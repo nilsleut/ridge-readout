@@ -30,3 +30,13 @@ Thumbs.db
 *.pkl
 # NSD data (NSD_DIR) must never enter the repository
 nsd_data/
+
+# TMLR version: LaTeX intermediates and build outputs
+paper_tmlr/*.aux
+paper_tmlr/*.bbl
+paper_tmlr/*.blg
+paper_tmlr/*.log
+paper_tmlr/*.out
+paper_tmlr/*.pdf
+paper_tmlr/build/
+paper_tmlr/__pycache__/

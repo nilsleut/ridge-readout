@@ -1,0 +1,25 @@
+% Results (a) ridge and (b) THINGS multiverse, compact (TMLR).
+\subsection{Pre-specified ridge readout in THINGS and NSD}
+\label{sec:tridge}
+In THINGS, the untrained network scored below Backprop at every grid (Fig.~\ref{fig:prereg_ladder};
+$\Delta$ in median $r$ $\PreregRandBpGOne$, $\PreregRandBpGTwo$, $\PreregRandBpGFour$ and
+$\PreregRandBpGEight$ at $g = 1, 2, 4, 8$; \PreregRandBpGFourPos{} of 5 seeds positive at $g = 4$). The
+pre-specified rule classifies this outcome as ``The effect disappears''. The contrast was also negative in
+MSE skill and per-fold $r$ (F-R1, F-R2 met), and the luminance-and-contrast bank scored above every network
+condition at every grid (Backprop \PreregCondBpGFour, bank \PreregCtlLumcontrastMeanGFour{} at $g = 4$;
+Appendix~\ref{app:initial}).
+\input{drafts/t_nsd_ridge}
+
+\subsection{THINGS multiverse}
+\label{sec:tmulti}
+Across the 36 cells (Fig.~\ref{fig:multiverse_v1}), the V1 contrast had intervals above 0 in
+\MultiDistinctPos, below 0 in \MultiDistinctNeg{} and including 0 in \MultiDistinctIncl{} of the
+\MultiDistinct{} distinct analyses. The paper cell gave $+\VoneGapRawTwoTwoFour$
+[$\VoneGapRawTwoTwoFourLo$, $\VoneGapRawTwoTwoFourHi$], the cell with standardised units
+$\VoneGapZTwoTwoFour$ [$\VoneGapZTwoTwoFourLo$, $\VoneGapZTwoTwoFourHi$], and raw units with Euclidean
+distance $+\MultiEuclidGap$ [$\MultiEuclidGapLo$, $\MultiEuclidGapHi$]. The resolution slope of the
+original convention appeared only in the paper cell (O2 met), and at LOC Backprop was ahead in every cell by
+point estimate (O3 met). In six ImageNet architectures the V1 sign likewise depended on the cell (GEN2 met). Raw
+correlation-distance RSA covaried with the alignment of model and voxel patterns with the unit-mean
+profile, the advantage was absent from the component orthogonal to that profile, and trained networks were
+ahead on the angular component of centred patterns (Appendix~\ref{app:initial}).

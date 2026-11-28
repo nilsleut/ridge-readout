@@ -1,0 +1,41 @@
+OpenReview submission form, TMLR (anonymised submission)
+
+TITLE:
+Whether untrained networks beat trained ones at V1 depends on a normalisation convention: evidence from two fMRI datasets
+
+ABSTRACT (1862 characters including spaces; plain text generated from
+paper_tmlr/drafts/t_abstract.tex with the macro values of paper_tmlr/numbers.tex; the earlier
+preprint is described in the third person and not as the authors' own work):
+Untrained convolutional networks have been reported to rival or beat trained networks as models of primary visual cortex (V1), including an untrained advantage in THINGS fMRI. Under a pre-specified ridge readout, the trained network was ahead at every pooling grid in THINGS and in NSD (8 of 8 subjects), also when voxel responses were centred within runs. Representational similarity analysis (RSA) in THINGS depended on analysis choices (28 analyses: intervals above 0 in 5, below 0 in 9, including 0 in 14); in NSD with its standard normalisation, none of 28 analyses favoured the untrained network. The untrained advantage appears when a response profile common to all trials is left in the voxel patterns and model units are not centred, under correlation distance: removing the session-mean profile in THINGS reduced it from +0.030 to +0.005; with raw betas it reached +0.100 in THINGS, appeared in the THINGS test images, and appeared in NSD (+0.116, 8 of 8 subjects, a pre-specified prediction), where it was confined to this one of 28 analyses. With the profile left in, both representational dissimilarity matrices are dominated by per-image response amplitude, which in V1 tracks contrast energy, and the untrained network's matrix is more amplitude-dominated; the amplitude itself is matched equally by both networks; removing the amplitude structure from both matrices removes the advantage in NSD (+0.116 to -0.009, 8 of 8 subjects). A luminance-and-contrast baseline outperformed every network under ridge in both datasets (point estimates); the networks reached 10-15% of the NSD noise-ceiling lower bound. 24 of 88 pre-specified predictions were not met. We recommend centring or normalising voxel responses within session, reporting the sensitivity of RSA rankings to this choice and to model-unit centring, and replicating on a second dataset.
+
+KEYWORDS:
+representational similarity analysis; model-brain comparison; untrained networks; fMRI normalisation;
+NSD; THINGS-fMRI; multiverse analysis; primary visual cortex
+
+FILES:
+- PDF: paper_tmlr/build/tmlr_submission.pdf (anonymised; TMLR style without options)
+- Supplementary material: paper_tmlr/build/supplement.zip (ZIP; limit 100 MB, see below)
+
+FIELDS AND INFORMATION REQUIRED (from the TMLR author guide, submission page and editorial policies,
+read 2026-11-28: https://jmlr.org/tmlr/author-guide.html, https://www.jmlr.org/tmlr/submissions.html,
+https://jmlr.org/tmlr/editorial-policies.html):
+- Title, abstract, PDF: the guides do not describe the form fields; check in the form.
+- Keywords: not mentioned in the guides; check in the form.
+- Authors: the exact set of authors must be entered at submission; every author needs a complete,
+  active OpenReview profile (affiliations, conflicts of interest, publication history).
+- Suggested action editors: required ("appropriate action editors"; the submission page says a
+  request follows by e-mail after submission); check in the form.
+- Human subjects reporting (IRB): required. The work re-analyses public data sets (THINGS-fMRI;
+  NSD under its data access agreement); no new data were collected. Check the wording in the form.
+- Funding: required. Check in the form.
+- Competing interests and conflicts of interest not covered by the institutional history: required.
+- Broader impact statement: required only if the work carries a significant risk of harm; otherwise
+  optional. Not included.
+- Supplementary material: up to 100 MB, PDF or ZIP, anonymised.
+- Previous submission / changes since: only for resubmissions of rejected papers; not applicable.
+- Submission length: no page limit and no length category in the guides ("papers that are unusually
+  long (not counting any Appendices) are likely to result in reviewing delays"); check in the form.
+- Code availability: not a field in the guides; the paper states that code is provided as anonymised
+  supplementary material and will be released upon acceptance.
+- LLM use: allowed as an assistive tool, authors fully responsible (editorial policies); stated in
+  the acknowledgments of the submission.
