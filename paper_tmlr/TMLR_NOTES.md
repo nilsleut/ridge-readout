@@ -114,4 +114,4 @@ listed in that script, then checked by the identity search. `build/` is not trac
 - The AI sentence of the submission is the anonymised plural version (step 49b); the singular original is to be
   restored at camera-ready (see above).
 - Only two earlier preprints are cited (Leutenegger, 2026a, b); the instruction mentioned four.
-- The legend of the figure `separation.pdf` (Appendix B.6, generated for the arXiv version) still reads "own CNN"; the figure was not regenerated. Regenerate it with the label "CIFAR CNN" before upload if this wording should not appear.
+- The figure `separation.pdf` (Appendix B.6) is regenerated for this version by `paper_tmlr/make_figure_separation_tmlr.py` (same data and code path as `scripts/make_figures.py`, label "CIFAR CNN" instead of "own CNN"); `paper/figures/separation.pdf` is unchanged.
