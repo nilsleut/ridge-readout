@@ -38,14 +38,15 @@ Python 3.11 with the pinned `requirements.txt`:
   environment variable (`src/ridge/paths.py`).
 - **Numbers of the paper:** `python scripts/export_macros.py` regenerates `paper/numbers.tex`
   and `paper/numbers_map.csv` (macro, source CSV, filter, column, rounding) from `results/` and
-  `paper/PREDICTIONS_LEDGER.csv`, and writes the generated tables to `paper/drafts/v2tab/`. One
-  value (a leave-one-subject-out bound of the earlier work) is read from an earlier repository
-  that is not part of this supplement (`CROSSRUN_REPO`); without it that single macro fails.
+  `paper/PREDICTIONS_LEDGER.csv`, and writes the generated tables to `paper/drafts/v2tab/`. One macro (the
+  leave-one-subject-out bound) reads its value from an earlier code base that will be public after acceptance
+  (`CROSSRUN_REPO`); the value itself is stored in `results/`, so the number in the paper can be checked
+  without that code base.
 - **Figures:** `python scripts/make_figures.py` and `python scripts/make_figures_v2.py` read only
   the aggregated CSVs in `results/`.
 - **Predictions ledger:** `python scripts/build_ledger.py` rebuilds `paper/PREDICTIONS_LEDGER.csv`
-  from `results/`; it reads the commit of each amendment from the git history, which is
-  available only in the public repository.
+  from `results/`; it needs the git history (the commit of each amendment), which becomes public after
+  acceptance. The ledger itself is included as a CSV (`PREDICTIONS_LEDGER.csv`).
 - **Full analyses** need the external data. Paths are set by environment variables (see
   `.env.example`; e.g. `THINGS_FMRI_DIR`, `THINGS_IMAGES_DIR`, `RIDGE_DATA_DIR`, `CKPT_V12_DIR`,
   `NSD_DIR`); each analysis step is a script in `scripts/` named after its step

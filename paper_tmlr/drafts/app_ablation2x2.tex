@@ -21,10 +21,10 @@ model against the full brain RDM, and above 0 in \AbTwoImnFullOrthoPos{} and bel
 \toprule
 Model & Model RDM & Brain RDM & V1 contrast [95\% CI] \\
 \midrule
-own CNN & full & full & $\AbTwoOwnFullFull$ [$\AbTwoOwnFullFullLo$, $\AbTwoOwnFullFullHi$] \\
-own CNN & full & orthogonal & $\AbTwoOwnFullOrtho$ [$\AbTwoOwnFullOrthoLo$, $\AbTwoOwnFullOrthoHi$] \\
-own CNN & orthogonal & full & $\AbTwoOwnOrthoFull$ [$\AbTwoOwnOrthoFullLo$, $\AbTwoOwnOrthoFullHi$] \\
-own CNN & orthogonal & orthogonal & $\AbTwoOwnOrthoOrtho$ [$\AbTwoOwnOrthoOrthoLo$, $\AbTwoOwnOrthoOrthoHi$] \\
+CIFAR CNN & full & full & $\AbTwoOwnFullFull$ [$\AbTwoOwnFullFullLo$, $\AbTwoOwnFullFullHi$] \\
+CIFAR CNN & full & orthogonal & $\AbTwoOwnFullOrtho$ [$\AbTwoOwnFullOrthoLo$, $\AbTwoOwnFullOrthoHi$] \\
+CIFAR CNN & orthogonal & full & $\AbTwoOwnOrthoFull$ [$\AbTwoOwnOrthoFullLo$, $\AbTwoOwnOrthoFullHi$] \\
+CIFAR CNN & orthogonal & orthogonal & $\AbTwoOwnOrthoOrtho$ [$\AbTwoOwnOrthoOrthoLo$, $\AbTwoOwnOrthoOrthoHi$] \\
 \midrule
 alexnet & orthogonal & full & $\AbTwoAlexnetOrthoFull$ [$\AbTwoAlexnetOrthoFullLo$, $\AbTwoAlexnetOrthoFullHi$] \\
 vgg11\_bn & orthogonal & full & $\AbTwoVggelevenOrthoFull$ [$\AbTwoVggelevenOrthoFullLo$, $\AbTwoVggelevenOrthoFullHi$] \\
@@ -39,10 +39,10 @@ resnet50 & full & orthogonal & $\AbTwoResnetfiftyFullOrtho$ [$\AbTwoResnetfiftyF
 convnext\_tiny & full & orthogonal & $\AbTwoConvnexttinyFullOrtho$ [$\AbTwoConvnexttinyFullOrthoLo$, $\AbTwoConvnexttinyFullOrthoHi$] \\
 vit\_b\_16 & full & orthogonal & $\AbTwoVitbsixteenFullOrtho$ [$\AbTwoVitbsixteenFullOrthoLo$, $\AbTwoVitbsixteenFullOrthoHi$] \\
 \midrule
-\multicolumn{4}{@{}l}{X1, own CNN: gap[full, full] $-$ gap[orthogonal, orthogonal]: $+\AbTwoXOne$ [$\AbTwoXOneLo$, $\AbTwoXOneHi$] (met)} \\
+\multicolumn{4}{@{}l}{X1, CIFAR CNN: gap[full, full] $-$ gap[orthogonal, orthogonal]: $+\AbTwoXOne$ [$\AbTwoXOneLo$, $\AbTwoXOneHi$] (met)} \\
 \bottomrule
 \end{tabular}
-\caption{V1 contrast with 95\% stimulus-bootstrap CIs (own CNN: untrained minus Backprop,
+\caption{V1 contrast with 95\% stimulus-bootstrap CIs (CIFAR CNN: untrained minus Backprop,
 mean over 5 seeds; ImageNet: untrained minus trained); mean over three subjects.}
 \label{tab:ablation2x2}
 \end{table}

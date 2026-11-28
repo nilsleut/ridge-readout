@@ -43,6 +43,10 @@ policies, read 2026-11-28):
 
 - Author block (name, affiliation, e-mail) with `\usepackage[accepted]{tmlr}`, `\month`, `\year`,
   `\openreview`.
+- Acknowledgment on AI assistance: restore the original sentence of the arXiv version (singular, "The author defined the
+  research question, decided which analyses to run and which claims to make, checked the results with reproduction tests
+  and gates, and takes full responsibility for the content, including any errors."); the submission uses a plural,
+  anonymised version ("... were the responsibility of the human authors, who take full responsibility ...").
 - Acknowledgment: "We thank Kartik Pradeepan for detailed feedback on a draft of this manuscript, in
   particular on the distinction between sensitivity and validity and on the recommendations for
   benchmarking platforms." (restore at camera-ready)
@@ -64,7 +68,9 @@ the main text: conv (Fig. 1), prereg_ladder, multiverse_v1, multi, amp (5).
 All numbers are the macros of `paper/numbers.tex` (copied as `numbers.tex`); no new analysis and no
 new number. Anonymisation: no author block, no e-mail, no place; the earlier preprints (Leutenegger,
 2026a, b) are cited in the third person; "version 1" of this work is called "the initial analyses";
-the arXiv version of this work is not cited or linked; repository references point to the
+the arXiv version of this work is not cited or linked; statements about this work's own analyses (moment ratio, convention of
+the initial analyses, paper-cell advantage in THINGS) point to its own sections, not to the earlier preprint; "own CNN" is
+written "CIFAR CNN"; repository references point to the
 supplementary material; PDF metadata (author, title, creator, producer, pdfTeX banner) are empty.
 
 ### Moved to appendix
@@ -105,6 +111,7 @@ listed in that script, then checked by the identity search. `build/` is not trac
   `tmlr.sty` (consistent with each other).
 - The acknowledgments of the submission keep the NSD and AI sentences although the template says to add
   acknowledgments only after acceptance (see above).
-- The AI sentence (verbatim) refers to "The author" in the singular, which states that the paper has a
-  single author.
+- The AI sentence of the submission is the anonymised plural version (step 49b); the singular original is to be
+  restored at camera-ready (see above).
 - Only two earlier preprints are cited (Leutenegger, 2026a, b); the instruction mentioned four.
+- The legend of the figure `separation.pdf` (Appendix B.6, generated for the arXiv version) still reads "own CNN"; the figure was not regenerated. Regenerate it with the label "CIFAR CNN" before upload if this wording should not appear.

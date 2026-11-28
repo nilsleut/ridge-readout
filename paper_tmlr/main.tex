@@ -102,7 +102,7 @@ models and evaluation resolution in NSD are reported in Appendix~\ref{app:nsd}.
 
 \subsubsection*{Acknowledgments}
 Collection of the NSD dataset was supported by NSF IIS-1822683 and NSF IIS-1822929.
-Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The author defined the research question, decided which analyses to run and which claims to make, checked the results with reproduction tests and gates, and takes full responsibility for the content, including any errors.
+Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The research question, the choice of analyses and claims, and the checking of results with reproduction tests and gates were the responsibility of the human authors, who take full responsibility for the content, including any errors.
 
 \bibliography{refs}
 \bibliographystyle{tmlr}
@@ -146,7 +146,7 @@ Claude (Anthropic), a large language model, was used as an assistant throughout 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/gain.pdf}
-\caption{(a)~Own CNN: raw-feature RSA at V1 against $c_{\mathrm{align}}$ for the untrained (vermillion) and Backprop (blue) checkpoints; markers code the input condition. (b)~ImageNet models: the same for trained (blue) and untrained (vermillion) networks; markers code the model. (c)~Pearson correlation over stimuli between mean-profile alignment and stimulus mean luminance (orange) or RMS contrast (light blue), for V1 voxels per subject, the own CNN's conditions and the ImageNet models.}
+\caption{(a)~CIFAR CNN: raw-feature RSA at V1 against $c_{\mathrm{align}}$ for the untrained (vermillion) and Backprop (blue) checkpoints; markers code the input condition. (b)~ImageNet models: the same for trained (blue) and untrained (vermillion) networks; markers code the model. (c)~Pearson correlation over stimuli between mean-profile alignment and stimulus mean luminance (orange) or RMS contrast (light blue), for V1 voxels per subject, the CIFAR CNN's conditions and the ImageNet models.}
 \label{fig:gain}
 \end{figure}
 
@@ -159,7 +159,7 @@ Claude (Anthropic), a large language model, was used as an assistant throughout 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/separation.pdf}
-\caption{Component RSA contrasts with $F$ = center and 95\% stimulus-bootstrap CIs, for the own CNN (vermillion) and six ImageNet models (blue). Panels from left: V1 norm component, V1 angular component, LOC angular component, and the slope of the V1 angular contrast from 224 to 448\,px for the ImageNet models (green; none for vit\_b\_16). V1: untrained minus trained; LOC: trained minus untrained.}
+\caption{Component RSA contrasts with $F$ = center and 95\% stimulus-bootstrap CIs, for the CIFAR CNN (vermillion) and six ImageNet models (blue). Panels from left: V1 norm component, V1 angular component, LOC angular component, and the slope of the V1 angular contrast from 224 to 448\,px for the ImageNet models (green; none for vit\_b\_16). V1: untrained minus trained; LOC: trained minus untrained.}
 \label{fig:separation}
 \end{figure}
 
