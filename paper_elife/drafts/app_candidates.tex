@@ -1,0 +1,34 @@
+\subsection{Candidate explanations}
+\label{app:candidatesA}
+Several candidate explanations of the THINGS-720 advantage were tested and excluded before the
+convention was identified (Appendix~\ref{app:why}). Sampling: subsets of 100 of the 720 images kept a
+contrast above the test-image value in \RuleWOne\% of 1000 subsets (W1 met), so the absence of the
+advantage in the test images is not sampling variation of 100 images. Measurement noise: the
+single-presentation test-image contrast was not positive either (N3 not met). Presentation order:
+partialling the position RDM changed $\Delta$ by \RuleWFive{} (W5 met). Carry-over: partialling the
+luminance of the preceding image changed it by $\RuleCoOne$ (CO1 not met). Image statistics explained
+only part: after partialling global luminance and contrast $\Delta$ was $\RuleWTwo$ (W2 not met), and
+after adding coarse luminance $\RuleWSix$ (W6 not met; \RuleWSixFraction\% of the contrast explained;
+interpretation of both steps: ``not identified''). Run centring reduced $\Delta$ to $\RuleRcOne$ (RC1
+met), but the further predictions of that step were not met (RC2, RC3, RC4), its interpretation rule
+had no case for this pattern (``no statement of the rule applies''), and an alignment of run-level drift
+with the untrained network's features was not supported (X1 not met; interpretation: ``not identified'').
+
+The decomposition of run centring (step 47c; Table~\ref{tab:decomp}) located the effect in the
+session-mean profile $m$. Removing $m$ alone reduced $\Delta$ from $\DecVoneVZero$ to $\DecVoneVOne$
+(V1), whereas removing the run deviations alone left $\DecVoneVTwo$ (V2; Z1 not met), and re-adding
+either part of the run deviations to the run-centred patterns left it small ($\DecVoneVFour$ and
+$\DecVoneVFive$; Z2 not met). The interpretation rule gave: ``mainly removal of the session mean profile
+(equivalent to voxel centring), not between-run structure; the description of step 47 as run structure is
+to be corrected in the manuscript.'' This agrees with the THINGS multiverse, in which centring the
+voxels over the 720 images (raw / correlation / center720) gave $\CenterSevenTwentyCell$
+[$\CenterSevenTwentyCellLo$, $\CenterSevenTwentyCellHi$]: the 720 images lie in one session, and
+centring over them removes nearly the same profile.
+
+\subsection{A side finding: presentation order}
+\label{sec:sidefinding}
+The V1 RDM of sub-02 correlated with the presentation-position RDM (Spearman $\OrderRhoSubTwo$; sub-01
+$\OrderRhoSubOne$, sub-03 $\OrderRhoSubThree$). sub-01 and sub-02 saw the 720 images in the same order and
+run assignment, so their RDMs share any order-related component, and the agreement between these two
+subjects in THINGS is a limited test of cross-subject consistency. Partialling the position RDM did not
+change the group contrast (W5).

@@ -40,3 +40,11 @@ paper_tmlr/*.out
 paper_tmlr/*.pdf
 paper_tmlr/build/
 paper_tmlr/__pycache__/
+paper_elife/*.aux
+paper_elife/*.bbl
+paper_elife/*.blg
+paper_elife/*.log
+paper_elife/*.out
+paper_elife/*.pdf
+paper_elife/build/
+paper_elife/wordcount/

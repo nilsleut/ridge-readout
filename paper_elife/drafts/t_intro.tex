@@ -1,0 +1,39 @@
+% Introduction (eLife version).
+Representational similarity analysis (RSA) summarises a system by the dissimilarities between its
+responses to a set of stimuli and compares these summaries directly, without fitting a mapping
+\citep{kriegeskorte2008}. A recurring result is that networks with random, untrained weights rival
+trained networks as models of visual cortex, in some reports exceeding them
+\citep{truzzi2020, kazemian2025}. \citet{evalres} reported such a result in THINGS fMRI
+\citep{hebart2023}: an untrained network with uncalibrated batch-normalisation statistics exceeded a
+backpropagation-trained network at V1 when images were evaluated at 224\,px, but not at 32\,px, the
+training resolution; a related claim appears in \citet{leutenegger2026}. Both analyses used one
+convention: globally pooled features, correlation distance between units, and voxel responses z-scored
+over all trials of the experiment. This paper traces that claimed property of untrained networks to a
+normalisation convention (Fig.~\ref{fig:conv}).
+
+Correlation distance across units is not invariant to constant offsets of individual units over the
+stimulus set, and the same holds for voxels. Methodological work has shown that removing or keeping the
+mean of measured patterns changes what RSA measures: demeaning can produce ``representational confusion''
+\citep{ramirez2017}, the regional-mean response profile carries information that standard RSA discards
+\citep{taylor2025}, and averaging over neurons within voxels amplifies activity shared by all sampled
+neurons, which mean removal largely corrects \citep{bossio2025}; centring is also explicit in related
+similarity measures \citep{kornblith2019}, and the dissimilarity measure affects the reliability of RSA
+\citep{walther2016, diedrichsen2017}. Whether such choices reverse the ranking of candidate models has
+rarely been tested. Our contributions:
+\begin{itemize}
+\item A pre-specified ridge readout on the full feature map, in THINGS and, with the same plan, in the
+  Natural Scenes Dataset \citep[NSD;][]{allen2022}, places the trained network ahead at every pooling grid.
+\item A multiverse of 36 combinations of unit normalisation, distance measure and voxel normalisation in
+  THINGS \citep{steegen2016} shows that the sign of the V1 contrast depends on the analysis.
+\item A replication in NSD (8 subjects) finds no analysis in which the untrained network is ahead under the
+  NSD standard normalisation.
+\item We identify the convention that creates the advantage: a voxel response profile common to all
+  analysed trials, which is present in unnormalised betas and, in THINGS, also after normalising over all
+  trials of the experiment, because all 720 images were shown in one session; a pre-specified prediction
+  that the advantage appears in NSD when this profile is left in (raw betas) was confirmed.
+\item We describe the mechanism as far as it is identified: with the profile left in, both representational
+  dissimilarity matrices (RDMs) are dominated by per-image response amplitude, and the untrained network's
+  RDM more so.
+\item We give recommendations for model--brain comparisons. Every pre-specified prediction is reported,
+  including the \FailedPredictions{} that were not met.
+\end{itemize}

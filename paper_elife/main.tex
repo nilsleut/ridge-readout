@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+% eLife version (Research Article, Reviewed Preprint model). Not anonymised. See ELIFE_NOTES.md.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage[round,authoryear]{natbib}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Nils Leutenegger},
+  pdftitle={Whether untrained networks beat trained ones at V1 depends on a normalisation convention: evidence from two fMRI datasets}}
+
+\input{numbers}
+\setlength{\emergencystretch}{1.5em}
+
+% ORCID: to be filled in before submission.
+\newcommand{\orcidid}{[to be added]}
+
+\title{Whether untrained networks beat trained ones at V1 depends on a normalisation convention: evidence from two fMRI datasets}
+\author{Nils Leutenegger\\[2pt]
+  {\small Independent researcher, Zug, Switzerland}\\
+  {\small \texttt{nils.leutenegger@gmail.com}\quad ORCID: \orcidid}}
+\date{}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{abstract}
+\input{drafts/e_abstract}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\input{drafts/t_intro}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/conv.pdf}
+\caption{\textbf{The untrained advantage at V1 depends on the voxel normalisation convention.}
+$\Delta$, the Spearman correlation between model and brain RDMs of the untrained network minus that of
+Backprop (mean over 5 training seeds), at V1 under the three voxel normalisation conventions of each image
+set (step 48): THINGS-720 and the THINGS test images at $k = 1$ ($n = 3$ subjects each) and NSD at $k = 1$
+($n = 8$ subjects). Left: paper cell (raw model units, correlation distance); right: model units
+standardised over the images. Small dots: individual subjects; large dots and error bars: mean
+$\pm 1$ SD over subjects. Conventions: raw betas (T-raw, N-raw; vermillion), z-scored per voxel over all
+trials (T-global, N-global; orange), z-scored per voxel within session (T-session, N-session; blue).
+Values and the number of subjects with $\Delta > 0$: Table~\ref{tab:conventions}.}
+\label{fig:conv}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+The paper cell, the contrast $\Delta$ (untrained minus Backprop), the voxel normalisation conventions
+(T-raw, T-global and T-session in THINGS; N-raw, N-global and N-session in NSD) and the amplitude
+measures are defined in Methods (Section~\ref{sec:methods}).
+\input{drafts/t_results_a}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/prereg_ladder.pdf}
+\caption{\textbf{Pre-specified ridge readout in THINGS: the trained network is ahead at every pooling grid.}
+Median out-of-fold Pearson $r$ over reliable V1 voxels (Conv1, NATIVE 224\,px), averaged over the three
+subjects, against pooling grid size $g$ (logarithmic axis). Coloured lines: the six network conditions,
+mean over $n = 5$ training seeds; error bars: SD over seeds. Grey dashed and dotted lines: control banks
+(luminance and contrast, darker; pixels; Gabor). The permuted-assignment control is not shown
+(Appendix~\ref{sec:signflip}). The one-sided exact sign-flip test over seeds is reported in the text.}
+\label{fig:prereg_ladder}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/multiverse_v1.pdf}
+\caption{\textbf{The sign of the V1 contrast in THINGS depends on the analysis.} Untrained minus
+Backprop at V1 in the 36 cells of the analysis multiverse (THINGS-720). Left: gap at NATIVE 224\,px;
+right: resolution slope $S$ (224 minus 32\,px). Rows: feature normalisation $F$; columns: distance $D$
+within fMRI normalisation $B$. Colour: value on a diverging scale centred at 0, mean over 5 seeds and
+3 subjects. Dots: the 95\% stimulus-bootstrap interval (1000 resamples of the 720 images) excludes 0.
+Black frame: the convention of \citet{evalres} (paper cell). Euclidean cells agree in pairs of rows (raw
+and center; scale and z) and between the paper and center720 columns (centring invariance).}
+\label{fig:multiverse_v1}
+\end{figure}
+
+\subsection{NSD replication}
+\label{sec:nsd}
+\let\origsubsection\subsection
+\let\subsection\subsubsection
+\input{drafts/t_nsd_rsa}
+\let\subsection\origsubsection
+The leave-one-subject-out lower bound of the noise ceiling at V1 was \CeilVoneKThree{} ($k = 3$), and the
+networks reached \CeilVoneFracMin--\CeilVoneFracMax\% of it; the norm and angular components, the ImageNet
+models and evaluation resolution in NSD are reported in Appendix~\ref{app:nsd}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/multi.pdf}
+\caption{\textbf{No analysis under the NSD standard normalisation favours the untrained network.} The 28
+distinct analyses of the V1 multiverse (one representative cell $F$/$D$/$B$ per class; ``own'' denotes
+the dataset's own voxel normalisation, c720 centring over the images), sorted by the THINGS value.
+THINGS-720 (orange): mean over 3 subjects and 5 seeds; NSD under its standard normalisation N-session
+(blue) and with raw betas N-raw (vermillion): mean over 8 subjects and 5 seeds, $k = 3$. Bars: 95\%
+stimulus-bootstrap intervals (1000 resamples of the images).}
+\label{fig:multi}
+\end{figure}
+
+\subsection{A normalisation convention creates the untrained advantage}
+\label{sec:convention}
+\let\subsection\subsubsection
+\input{drafts/t_conv_main}
+\let\subsection\origsubsection
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/amp.pdf}
+\caption{\textbf{Per-image response amplitude dominates both RDMs when a common profile is left in.}
+(a)~Spearman correlation over images of the brain amplitude $g$ at V1 ($k = 1$; mean over $n = 3$ THINGS
+and $n = 8$ NSD subjects) and of the model amplitude $g^M$ (Conv1; mean over 5 seeds) with luminance $L$,
+RMS contrast $C$ and contrast energy CE. (b)~Amplitude dominance of the model RDMs, Spearman(model RDM,
+$A^M$) with the sum form $A^M_{ij} = 2 - g^M_i - g^M_j$; one dot per seed ($n = 5$ per network) in
+THINGS-720, the THINGS test images and NSD (prediction D1). (c)~$\Delta$ at V1 before (dots) and after
+(crosses) the two-sided partial on the amplitude RDMs (sum form), mean over subjects; the NSD column
+(N-raw, $k = 1$) is the test of prediction D3, with per-subject counts in
+Table~\ref{tab:partial48b}.}
+\label{fig:amp}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{drafts/t_disc}
+
+\paragraph{Conclusion.}
+\input{drafts/sec_concl}
+
+\section{Methods}
+\label{sec:methods}
+\input{drafts/t_methods}
+
+\subsection{Use of a large language model}
+\label{sec:llm}
+Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The author defined the research question, decided which analyses to run and which claims to make, checked the results with reproduction tests and gates, and takes full responsibility for the content, including any errors.
+
+\section*{Data and code availability}
+Code, configurations, pre-specified predictions with commit history and aggregated results:
+\url{https://github.com/nilsleut/ridge-readout} (MIT License).
+THINGS-fMRI \citep{hebart2023}: single-trial responses, voxel and stimulus metadata of subjects 1--3 and
+the THINGS images are available from the THINGS initiative (\url{https://things-initiative.org}) under the
+terms of that release. Natural Scenes Dataset \citep{allen2022}: single-trial betas
+(\texttt{betas\_fithrf\_GLMdenoise\_RR}, 1.8\,mm), ROIs and stimulus information of subjects 1--8 are
+available after signing the NSD data access agreement (\url{https://naturalscenesdataset.org}). No
+voxel-level data and no representational dissimilarity matrices computed from voxel data are shared; the
+repository contains code and aggregated results only. The CIFAR-10 networks are the checkpoints of
+\citet{evalres}; the ImageNet models are the torchvision weights.
+
+\section*{Ethics}
+This study reports secondary analyses of two public, de-identified human fMRI datasets (THINGS-fMRI and the Natural Scenes Dataset), whose collection was approved by the ethics boards of the original studies. No new data were collected. NSD was used under its data access agreement.
+
+\section*{Acknowledgements}
+We thank Kartik Pradeepan for detailed feedback on a draft of this manuscript, in particular on the distinction between sensitivity and validity and on the recommendations for benchmarking platforms.
+Collection of the NSD dataset was supported by NSF IIS-1822683 and NSF IIS-1822929.
+Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The author defined the research question, decided which analyses to run and which claims to make, checked the results with reproduction tests and gates, and takes full responsibility for the content, including any errors.
+
+\section*{Funding}
+This work received no external funding.
+
+\section*{Author contributions}
+Nils Leutenegger (CRediT): Conceptualization, Data curation, Formal analysis, Investigation, Methodology,
+Project administration, Software, Validation, Visualization, Writing -- original draft, Writing -- review
+and editing.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+\section{Detailed methods}
+\label{app:methods}
+\input{drafts/app_methods_v1}
+\input{drafts/sec_2_7}
+\input{drafts/sec_2_nsd}
+\input{drafts/sec_2_followup}
+
+\section{Initial THINGS analyses in detail}
+\label{app:initial}
+\subsection{Sign flip between RSA and ridge}
+\label{sec:signflip}
+\input{drafts/sec_3_1}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sign_flip.pdf}
+\caption{\textbf{Sign flip between RSA and ridge.} Untrained (uncalibrated BN statistics) minus Backprop at V1 (Conv1) against evaluation resolution; NATIVE inputs left of the dotted line, UPSAMPLED 224\,px (open markers) right. RSA with raw features (circles) and channel-z-scored features (squares): per subject on cross-run pairs, averaged over subjects ($n = 3$) and 5 seeds; bars are 95\% stimulus-bootstrap CIs where computed. Ridge (triangles): median $r$ over reliable voxels, mean over sub-01 and sub-02, error bars SD over seeds ($n = 5$).}
+\label{fig:sign_flip}
+\end{figure}
+
+\subsection{Channel standardization removes gap and slope}
+\label{sec:standardization}
+\input{drafts/sec_3_2}
+\subsection{Analysis multiverse}
+\label{sec:multiverse}
+\input{drafts/sec_3_3}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/multiverse_loc.pdf}
+\caption{\textbf{Analysis multiverse at LOC.} Backprop minus untrained at LOC (Conv3), NATIVE 224\,px, in the 36 cells of the analysis multiverse. Layout, colour scale, dots and frame as in Figure~\ref{fig:multiverse_v1}.}
+\label{fig:multiverse_loc}
+\end{figure}
+
+\subsection{Mean-profile alignment}
+\label{sec:gainaxis}
+\input{drafts/sec_3_4}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/gain.pdf}
+\caption{\textbf{Mean-profile alignment.} (a)~CIFAR CNN: raw-feature RSA at V1 against $c_{\mathrm{align}}$ for the untrained (vermillion) and Backprop (blue) checkpoints; markers code the input condition. (b)~ImageNet models: the same for trained (blue) and untrained (vermillion) networks; markers code the model. (c)~Pearson correlation over stimuli between mean-profile alignment and stimulus mean luminance (orange) or RMS contrast (light blue), for V1 voxels per subject, the CIFAR CNN's conditions and the ImageNet models.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Removing the mean-profile component}
+\label{sec:ablation}
+\input{drafts/sec_3_ablation}
+\subsection{Norm and angular components}
+\label{sec:gaingeometry}
+\input{drafts/sec_3_5}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/separation.pdf}
+\caption{\textbf{Norm and angular components.} Component RSA contrasts with $F$ = center and 95\% stimulus-bootstrap CIs, for the CIFAR CNN (vermillion) and six ImageNet models (blue). Panels from left: V1 norm component, V1 angular component, LOC angular component, and the slope of the V1 angular contrast from 224 to 448\,px for the ImageNet models (green; none for vit\_b\_16). V1: untrained minus trained; LOC: trained minus untrained.}
+\label{fig:separation}
+\end{figure}
+
+\FloatBarrier
+\section{Banded ridge and repeated test images}
+\label{app:banded}
+\subsection{Results}
+\label{sec:thingsfollowup}
+\input{drafts/sec_3_followup}
+\input{drafts/app_banded}
+\FloatBarrier
+\section{NSD details}
+\label{app:nsd}
+\input{drafts/app_nsd_more}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/nsd.pdf}
+\caption{\textbf{NSD per subject.} NSD under its standard normalisation (N-session): untrained minus Backprop at V1 and LO-obj for raw and standardised units with correlation distance, raw units with Euclidean distance, the norm ($N$) and angular ($A$) components ($k = 3$), and the pre-specified ridge readout at $g = 4$ (median $r$). Grey: subj02--08; diamond: subj01 (the pilot); bar: mean over the $n = 8$ subjects.}
+\label{fig:nsd}
+\end{figure}
+
+\input{drafts/app_nsd}
+\FloatBarrier
+\section{Candidate explanations in THINGS}
+\label{app:candidates}
+\label{app:why}
+\input{drafts/app_candidates}
+\input{drafts/app_why}
+\FloatBarrier
+\section{Conventions and response amplitude}
+\label{app:conv}
+\input{drafts/app_conv}
+\FloatBarrier
+\section{Chronology of the follow-up analyses}
+\label{app:chronology}
+\input{drafts/v2tab/chronology}
+\FloatBarrier
+\section{Failed predictions}
+\label{app:failed}
+\input{drafts/app_failed}
+\section{Lower-edge gate}
+\label{app:lowedge}
+\input{drafts/app_lowedge}
+\section{Run-grouped folds}
+\label{app:runfolds}
+\input{drafts/app_runfolds}
+\section{Band-pass inputs}
+\label{app:bandpass}
+\input{drafts/app_bandpass}
+\section{Per-subject results of the primary analysis}
+\label{app:persubject}
+\input{drafts/app_persubject}
+\section{Ridge robustness}
+\label{app:ridgerobust}
+\input{drafts/app_ridgerobust}
+\section{Bootstrap with re-estimated normalisation}
+\label{app:bootnorm}
+\input{drafts/app_bootnorm}
+\section{Ablation on each side}
+\label{app:ablation2x2}
+\input{drafts/app_ablation2x2}
+
+\end{document}
