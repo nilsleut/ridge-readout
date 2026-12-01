@@ -22,8 +22,7 @@
 \input{numbers}
 \setlength{\emergencystretch}{1.5em}
 
-% ORCID: to be filled in before submission.
-\newcommand{\orcidid}{[to be added]}
+\newcommand{\orcidid}{\href{https://orcid.org/0009-0005-2227-7259}{0009-0005-2227-7259}}
 
 \title{Whether untrained networks beat trained ones at V1 depends on a normalisation convention: evidence from two fMRI datasets}
 \author{Nils Leutenegger\\[2pt]
@@ -156,16 +155,13 @@ terms of that release. Natural Scenes Dataset \citep{allen2022}: single-trial be
 (\texttt{betas\_fithrf\_GLMdenoise\_RR}, 1.8\,mm), ROIs and stimulus information of subjects 1--8 are
 available after signing the NSD data access agreement (\url{https://naturalscenesdataset.org}). No
 voxel-level data and no representational dissimilarity matrices computed from voxel data are shared; the
-repository contains code and aggregated results only. The CIFAR-10 networks are the checkpoints of
-\citet{evalres}; the ImageNet models are the torchvision weights.
-
-\section*{Ethics}
-This study reports secondary analyses of two public, de-identified human fMRI datasets (THINGS-fMRI and the Natural Scenes Dataset), whose collection was approved by the ethics boards of the original studies. No new data were collected. NSD was used under its data access agreement.
+repository contains code and aggregated results only. The trained CIFAR network checkpoints used in this study are available at Zenodo (DOI: [Zenodo-DOI]); the networks were trained in \citet{evalres}.
+The ImageNet models are the pretrained weights distributed with torchvision.
 
 \section*{Acknowledgements}
 We thank Kartik Pradeepan for detailed feedback on a draft of this manuscript, in particular on the distinction between sensitivity and validity and on the recommendations for benchmarking platforms.
 Collection of the NSD dataset was supported by NSF IIS-1822683 and NSF IIS-1822929.
-Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The author defined the research question, decided which analyses to run and which claims to make, checked the results with reproduction tests and gates, and takes full responsibility for the content, including any errors.
+The use of a large language model as an assistant is described in Methods.
 
 \section*{Funding}
 This work received no external funding.
