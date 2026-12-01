@@ -77,11 +77,11 @@ into `paper_elife/zenodo/cifar_checkpoints/` with `README.md` (files, architectu
 `SHA256SUMS.txt` and that of the file in `CKPT_V12_DIR`. `python paper_elife/verify_zenodo.py` loads every
 checkpoint from the zip with the pipeline loader and with `models_v2.load_model` (strict) and compares the
 re-extracted GAP features (NATIVE 224 px, all four layers) with the stored step-5 features. `zenodo/` is not
-tracked. The DOI is to be inserted in the Data and code availability statement.
+tracked. The archive is published at https://doi.org/10.5281/zenodo.24726091, cited in the Data and code
+availability statement and in the repository README.
 
 ## Open points
 
-- Zenodo DOI: placeholder "[Zenodo-DOI]" in the Data and code availability statement.
 - eLife LaTeX template not used ("ideally"); the standard `article` class with line numbers is used.
 - Whether the impact statement, CRediT roles and the figure-supplement naming ("Figure 1—figure
   supplement 1", appendix figures) are needed at initial submission or only for the Version of Record is

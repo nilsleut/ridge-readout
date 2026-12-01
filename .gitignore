@@ -49,3 +49,4 @@ paper_elife/*.pdf
 paper_elife/build/
 paper_elife/wordcount/
 paper_elife/zenodo/
+paper_elife/notes_local/

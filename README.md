@@ -101,8 +101,9 @@ No data, images or model weights are included. The analyses need:
   the same initiative, subject to its terms of use.
 - **Network checkpoints**: the CIFAR-10 networks (five learning-rule conditions, five seeds)
   were trained in the earlier projects of the author (arXiv:2604.16875 and
-  arXiv:2608.12408); they are not part of this repository. The ImageNet models are the
-  torchvision weights.
+  arXiv:2608.12408); they are not part of this repository. CIFAR checkpoints (30 files,
+  SHA-256 listed in the archive): https://doi.org/10.5281/zenodo.24726091. The ImageNet
+  models are the torchvision weights.
 - **Derived inputs** (`arm_b_out/` betas and `pilot_features/`): produced from the data
   above by `src/ridge/arm_b_betas.py` and the extraction scripts; `DATA_MANIFEST.txt` lists
   every expected file with size and sha256. Derived THINGS betas are not published.
