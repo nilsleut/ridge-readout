@@ -1,0 +1,16 @@
+% Abstract (Imaging Neuroscience version, single paragraph). All numbers via macros from numbers.tex.
+Model rankings in representational similarity analysis (RSA) can depend on analysis choices that are rarely
+reported. We identify such a choice with a test case: untrained convolutional networks have been reported to
+rival or beat trained networks as models of primary visual cortex (V1). In two fMRI datasets, THINGS-fMRI and
+the Natural Scenes Dataset (NSD), a pre-specified ridge readout placed the trained network ahead at every
+pooling grid (NSD: \NsdRidgeVoneGFourNeg{} of 8 subjects). RSA in THINGS depended on the analysis: of
+\MultiDistinct{} distinct analyses, \MultiDistinctPos{} favoured the untrained and \MultiDistinctNeg{} the
+trained network (95\% intervals); in NSD under its standard normalisation, none of \MvNsessionDistinct{}
+analyses favoured the untrained network. The untrained advantage appears under correlation distance when a
+voxel response profile common to all trials is left in the patterns and model units are not centred. A
+prediction fixed before the analysis, that raw NSD betas would produce the advantage, was confirmed
+($\Delta = \CvNsdNrawVoneRawCorrKOne$, \CvNsdNrawVoneRawCorrKOnePos{} of 8 subjects). With the profile left in,
+both representational dissimilarity matrices are dominated by per-image response amplitude, the untrained
+network's more so, and removing this structure from both removed the advantage in NSD. We recommend
+normalising voxel responses within session and reporting the sensitivity of model rankings to this choice
+and to model-unit centring.

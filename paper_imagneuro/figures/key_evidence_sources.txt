@@ -1,0 +1,7 @@
+step48/conventions.csv | kind == 'nsd_subject' and roi == 'V1' and k == 1 and units == 'raw' and distance == 'correlation' and convention in ('N-raw', 'N-session') | 16 rows
+step48b/partial.csv | kind == 'subject_delta' and dataset == 'nsd515' and convention == 'N-raw' and roi == 'V1' and k == 1 and form in ('none', 'sum') | 16 rows
+prereg/signflip.csv | kind == 'contrast' and quantity == 'Random Weights - Backprop' | 4 rows
+step47/nsd_ridge.csv | kind == 'subject' and roi == 'V1' | 24 rows
+step28/distinct_summary.csv | kind == 'summary' | 10 rows
+step43/multiverse_nsd.csv | kind == 'summary' | 5 rows
+step48/conventions.csv | kind == 'nsd_multiverse_summary' | 4 rows

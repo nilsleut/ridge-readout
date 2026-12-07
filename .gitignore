@@ -50,3 +50,12 @@ paper_elife/build/
 paper_elife/wordcount/
 paper_elife/zenodo/
 paper_elife/notes_local/
+paper_imagneuro/*.aux
+paper_imagneuro/*.bbl
+paper_imagneuro/*.blg
+paper_imagneuro/*.log
+paper_imagneuro/*.out
+paper_imagneuro/*.pdf
+paper_imagneuro/build/
+paper_imagneuro/wordcount/
+paper_imagneuro/__pycache__/
