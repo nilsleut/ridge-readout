@@ -46,15 +46,15 @@ untrained neural networks; primary visual cortex; reproducibility
 \label{sec:intro}
 \input{drafts/i_intro}
 
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/key_evidence.pdf}
-\caption{\textbf{Key evidence.} (a)~Prediction fixed before the analysis (NB2): $\Delta$, the Spearman
+\caption{\textbf{Key evidence.} (a)~Prediction fixed before the analysis (Appendix~\ref{app:ids}): $\Delta$, the Spearman
 correlation between model and brain RDMs of the untrained network minus that of Backprop (mean over 5 training
 seeds), at V1 in the paper cell (raw model units, correlation distance), $k = 1$, for each NSD subject
 ($n = 8$) under the NSD standard normalisation (N-session, blue) and with raw betas (N-raw, vermillion); lines
 connect subjects. (b)~NSD, N-raw: $\Delta$ per subject ($n = 8$) before (vermillion) and after (black)
-removing the per-image amplitude structure from both RDMs by the two-sided partial (sum form; prediction D3).
+removing the per-image amplitude structure from both RDMs by the two-sided partial (sum form; prediction in Appendix~\ref{app:ids}).
 (c)~Pre-specified ridge readout at V1: difference in median out-of-fold Pearson $r$ (untrained minus Backprop)
 in THINGS per training seed ($n = 5$; mean over 3 subjects; grids $g = 1, 2, 4, 8$) and in NSD per subject
 ($n = 8$; mean over 5 seeds; $g = 1, 4, 8$). (d)~Distinct analyses of the 36-cell V1 multiverse whose 95\%
@@ -148,9 +148,9 @@ Values and the number of subjects with $\Delta > 0$: Table~\ref{tab:conventions}
 and $n = 8$ NSD subjects) and of the model amplitude $g^M$ (Conv1; mean over 5 seeds) with luminance $L$,
 RMS contrast $C$ and contrast energy CE. (b)~Amplitude dominance of the model RDMs, Spearman(model RDM,
 $A^M$) with the sum form $A^M_{ij} = 2 - g^M_i - g^M_j$; one dot per seed ($n = 5$ per network) in
-THINGS-720, the THINGS test images and NSD (prediction D1). (c)~$\Delta$ at V1 before (dots) and after
+THINGS-720, the THINGS test images and NSD (prediction in Appendix~\ref{app:ids}). (c)~$\Delta$ at V1 before (dots) and after
 (crosses) the two-sided partial on the amplitude RDMs (sum form), mean over subjects; the NSD column
-(N-raw, $k = 1$) is the test of prediction D3, with per-subject counts in
+(N-raw, $k = 1$) is the test of the corresponding prediction (Appendix~\ref{app:ids}), with per-subject counts in
 Table~\ref{tab:partial48b}.}
 \label{fig:amp}
 \end{figure}
@@ -163,17 +163,17 @@ Table~\ref{tab:partial48b}.}
 \label{sec:conclusions}
 \input{drafts/sec_concl}
 
-\section*{Declaration of the use of AI}
+\section{Declaration of the use of AI}
 \emph{Research.} Claude (Anthropic), a large language model, was used as an assistant throughout this work: to suggest and refine analyses and decision rules, to write and run analysis code, and to draft most of the manuscript text. The author defined the research question, decided which analyses to run and which claims to make, checked the results with reproduction tests and gates, and takes full responsibility for the content, including any errors.
 
-\emph{Tools.} Claude (Anthropic), used through Claude Code; model versions: [AI-VERSIONS].
+{\sloppy\emph{Tools.} Claude (Anthropic), used through Claude Code; model versions: \mbox{<HIER} \mbox{MODELLVERSIONEN} \mbox{EINSETZEN>}.\par}
 
 \emph{Writing.} We used AI to generate parts of the paper's text, and verified its accuracy.
 
 \emph{Figures.} The exact roles that AI played in generating figures were: the scripts that draw the figures
 from the stored aggregated results were written with the assistant; no figure contains AI-generated imagery.
 
-\section*{Data and Code Availability}
+\section{Data and Code Availability}
 Code, configurations, pre-specified predictions with commit history and aggregated results:
 \url{https://github.com/nilsleut/ridge-readout} (MIT License) \citep{ridgecode}.
 THINGS-fMRI \citep{hebart2023}: single-trial responses, voxel and stimulus metadata of subjects 1--3 and
@@ -188,22 +188,28 @@ CIFAR network checkpoints used in this study are available at Zenodo
 (\url{https://doi.org/10.5281/zenodo.24726091}; \citealp{ckpt2026}); the networks were trained in
 \citet{evalres}. The ImageNet models are the pretrained weights distributed with torchvision.
 
-\section*{Author Contributions}
+\section{Author Contributions}
 Nils Leutenegger (CRediT): Conceptualization, Data curation, Formal analysis, Investigation, Methodology,
 Project administration, Software, Validation, Visualization, Writing -- original draft, Writing -- review
 and editing.
 
-\section*{Funding}
+\section{Funding}
 This work received no external funding.
 
-\section*{Declaration of Competing Interests}
+\section{Declaration of Competing Interests}
 The author declares no competing interests.
 
-\section*{Acknowledgements}
+\section{Acknowledgements}
 We thank Kartik Pradeepan for detailed feedback on a draft of this manuscript, in particular on the distinction between sensitivity and validity and on the recommendations for benchmarking platforms.
 Collection of the NSD dataset was supported by NSF IIS-1822683 and NSF IIS-1822929.
 The use of AI is described in the Declaration of the use of AI.
 
+\section{Supplementary Material}
+\label{sec:suppmat}
+The Supplementary Material (Sections S1--S15, with Figures S1 onwards and Tables S1 onwards) follows the
+references and Appendix~\ref{app:ids} in this PDF; at revision it will be supplied as a separate file.
+
+\renewcommand{\bibsection}{\section{References}}
 \bibliographystyle{apalike}
 \bibliography{refs}
 

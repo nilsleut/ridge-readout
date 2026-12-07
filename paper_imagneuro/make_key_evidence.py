@@ -6,6 +6,9 @@ Figure "Key evidence" of the Imaging Neuroscience version, drawn only from store
 values, no recomputation. Writes paper_imagneuro/figures/key_evidence.pdf and key_evidence_sources.txt.
 Prints no values.
 
+The figure is drawn at the text width of main.tex (A4, 2.5 cm margins: 160 mm) and included at
+width=\\textwidth, so it is not scaled; all text is at least 8.5 pt at print size.
+
   (a) NSD, V1, paper cell, k = 1: Delta per subject under raw betas (N-raw) and the NSD standard
       (N-session)                                  results/step48/conventions.csv, kind == 'nsd_subject'
   (b) NSD, N-raw, V1, k = 1: Delta per subject before and after the two-sided partial on the amplitude RDMs
@@ -33,8 +36,10 @@ RES = REPO / "results"
 OUT = REPO / "paper_imagneuro" / "figures"
 OI = {"orange": "#E69F00", "skyblue": "#56B4E9", "green": "#009E73", "blue": "#0072B2",
       "vermillion": "#D55E00", "grey": "#999999", "black": "#000000"}
-plt.rcParams.update({"font.family": "Arial", "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7,
-                     "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
+TEXTWIDTH_IN = 160 / 25.4   # text width of main.tex
+FS = 8.5                    # pt at print size
+plt.rcParams.update({"font.family": "Arial", "font.size": FS, "axes.titlesize": 9, "axes.labelsize": FS,
+                     "xtick.labelsize": FS, "ytick.labelsize": FS, "legend.fontsize": FS,
                      "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
 SOURCES = []
 
@@ -62,17 +67,19 @@ def paired(ax, a, b, cols, labels):
     """a, b: Series indexed by subject; one line per subject."""
     subs = sorted(a.index)
     for s in subs:
-        ax.plot([0, 1], [a[s], b[s]], color=OI["grey"], lw=0.6, zorder=1)
-    ax.scatter(np.zeros(len(subs)), a[subs], s=12, color=cols[0], zorder=2, lw=0)
-    ax.scatter(np.ones(len(subs)), b[subs], s=12, color=cols[1], zorder=2, lw=0, marker="D")
+        ax.plot([0, 1], [a[s], b[s]], color=OI["grey"], lw=0.7, zorder=1)
+    ax.scatter(np.zeros(len(subs)), a[subs], s=18, color=cols[0], zorder=2, lw=0)
+    ax.scatter(np.ones(len(subs)), b[subs], s=18, color=cols[1], zorder=2, lw=0, marker="D")
     ax.set_xticks([0, 1])
     ax.set_xticklabels(labels)
-    ax.set_xlim(-0.4, 1.4)
+    ax.set_xlim(-0.5, 1.5)
     ax.axhline(0, color="k", lw=0.6)
 
 
 def main():
-    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [0.8, 0.8, 1.4, 1.3]})
+    fig, grid = plt.subplots(2, 2, figsize=(TEXTWIDTH_IN, 5.8))
+    axes = grid.ravel()
+    ylab = r"$\Delta$ = untrained $-$ Backprop (V1)"
 
     # (a) pre-specified NSD prediction
     q = ("kind == 'nsd_subject' and roi == 'V1' and k == 1 and units == 'raw' and distance == 'correlation' "
@@ -81,9 +88,10 @@ def main():
     raw = a[a.convention == "N-raw"].set_index("subject").delta
     ses = a[a.convention == "N-session"].set_index("subject").delta
     assert len(raw) == 8 and len(ses) == 8
-    paired(axes[0], ses, raw, (OI["blue"], OI["vermillion"]), ["N-session", "N-raw"])
-    axes[0].set_ylabel(r"$\Delta$ = untrained $-$ Backprop (V1)")
-    axes[0].set_title("(a) NSD, raw betas:\nfixed prediction")
+    paired(axes[0], ses, raw, (OI["blue"], OI["vermillion"]),
+           ["N-session\n(NSD standard)", "N-raw\n(raw betas)"])
+    axes[0].set_ylabel(ylab)
+    axes[0].set_title("(a) NSD: prediction fixed before the analysis", loc="left")
 
     # (b) two-sided partial on the amplitude RDMs
     q = ("kind == 'subject_delta' and dataset == 'nsd515' and convention == 'N-raw' and roi == 'V1' and k == 1 "
@@ -92,8 +100,9 @@ def main():
     before = b[b.form == "none"].set_index("subject").delta
     after = b[b.form == "sum"].set_index("subject").delta
     assert len(before) == 8 and len(after) == 8
-    paired(axes[1], before, after, (OI["vermillion"], OI["black"]), ["before", "after"])
-    axes[1].set_title("(b) NSD, N-raw:\namplitude removed")
+    paired(axes[1], before, after, (OI["vermillion"], OI["black"]),
+           ["before\npartial", "after\npartial"])
+    axes[1].set_title("(b) NSD, N-raw: amplitude removed", loc="left")
     axes[1].sharey(axes[0])
 
     # (c) ridge readout
@@ -103,7 +112,7 @@ def main():
     assert list(t.index) == [1, 2, 4, 8]
     for i, g in enumerate(t.index):
         v = t.loc[g, [f"seed{s}" for s in range(5)]].to_numpy(float)
-        ax.scatter(np.full(5, i) + np.linspace(-0.12, 0.12, 5), v, s=9, color=OI["orange"], lw=0,
+        ax.scatter(np.full(5, i) + np.linspace(-0.12, 0.12, 5), v, s=14, color=OI["orange"], lw=0,
                    label="THINGS (seeds)" if i == 0 else None)
     n = read("step47/nsd_ridge.csv", "kind == 'subject' and roi == 'V1'")
     grids = sorted(n.grid.unique())
@@ -111,15 +120,15 @@ def main():
     for j, g in enumerate(grids):
         v = n[n.grid == g].delta.to_numpy(float)
         assert len(v) == 8
-        ax.scatter(np.full(8, 4.6 + j) + np.linspace(-0.15, 0.15, 8), v, s=9, color=OI["blue"], lw=0,
+        ax.scatter(np.full(8, 4.6 + j) + np.linspace(-0.15, 0.15, 8), v, s=14, color=OI["blue"], lw=0,
                    label="NSD (subjects)" if j == 0 else None)
     ax.axhline(0, color="k", lw=0.6)
     ax.set_xticks(list(range(4)) + [4.6, 5.6, 6.6])
     ax.set_xticklabels([str(int(g)) for g in t.index] + [str(int(g)) for g in grids])
     ax.set_xlabel("pooling grid $g$ (THINGS | NSD)")
     ax.set_ylabel(r"$\Delta$ median $r$ (V1)")
-    ax.set_title("(c) Pre-specified\nridge readout")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
+    ax.set_title("(c) Pre-specified ridge readout", loc="left")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2)
 
     # (d) multiverse counts
     ax = axes[3]
@@ -137,18 +146,20 @@ def main():
                               ("incl", OI["grey"], "includes 0"),
                               ("below", OI["blue"], "favours trained")):
             ax.barh(i, c[key], left=left, color=col, height=0.6, label=lbl if i == 0 else None)
-            if c[key]:
-                ax.text(left + c[key] / 2, i, str(c[key]), ha="center", va="center", fontsize=6, color="white")
+            if c[key] >= 2:
+                ax.text(left + c[key] / 2, i, str(c[key]), ha="center", va="center", fontsize=FS, color="white")
+            elif c[key]:
+                ax.text(left + c[key] / 2, i - 0.32, str(c[key]), ha="center", va="bottom", fontsize=FS)
             left += c[key]
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows])
     ax.invert_yaxis()
     ax.set_xlabel("analyses (95% interval)")
-    ax.set_title("(d) V1 multiverse:\ndistinct analyses")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.3), ncol=1, fontsize=6)
+    ax.set_title("(d) V1 multiverse: distinct analyses", loc="left")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.4, -0.24), ncol=2, columnspacing=1.0,
+              handlelength=1.2)
 
-    fig.tight_layout()
-    fig.subplots_adjust(right=0.97)
+    fig.tight_layout(h_pad=1.2, w_pad=1.5)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "key_evidence.pdf")
     (OUT / "key_evidence_sources.txt").write_text("\n".join(SOURCES) + "\n", encoding="utf8", newline="\n")
