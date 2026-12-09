@@ -1,0 +1,85 @@
+% Discussion (Journal of Neuroscience Methods version). All numbers via macros.
+\paragraph{Which analysis decision determines the ranking}
+The question of this study was which analysis decision determines the ranking of models in RSA, and how it
+should be reported. In both datasets, the ranking of an untrained against a trained network at V1 was set by
+whether a voxel response profile common to all analysed trials was left in the patterns, in combination with
+uncentred model units and correlation distance (Section~\ref{sec:conventions}); under the within-session
+normalisation of NSD, no analysis of the multiverse favoured the untrained network
+(Section~\ref{sec:nsdmultiverse}). The choice is a preprocessing step that is often not reported, yet it
+decided the sign of the comparison.
+
+\paragraph{Strength of the evidence}
+Table~\ref{tab:evidence} collects the V1 contrast under each readout and convention in the three image
+sets. Only the ridge rows stem from pre-specified primary analyses (THINGS, and its unchanged application
+to NSD). All RSA rows come from exploratory steps with rules committed before each step; the rules of
+later steps were written after earlier results were known, so agreement among them is not independent
+confirmation. The NSD rows under N-raw, however, test predictions (\ref{app:ids}) that were committed before
+the raw NSD betas were loaded, on a normalisation of the NSD data (raw betas) that had not been analysed
+before.
+
+\input{drafts/v2tab/evidence}
+
+\paragraph{What the V1 advantage measured}
+The untrained advantage at V1 reported by \citet{evalres} was a consequence of the normalisation
+convention. It appeared, in both data sets, when a voxel response profile common to all trials was left in
+the patterns and model units were not centred, under correlation distance; it nearly vanished when voxels
+were normalised within session or model units were standardised, and it was reversed under a fitted
+readout. NSD, normalised within session as its documentation recommends, shows no analysis in which the
+untrained network is ahead; with raw betas it shows the advantage in every subject, confined to the paper
+cell. With the profile left in, both RDMs are dominated by per-image response amplitude, the untrained
+network's more so, and removing this structure from both RDMs removed the advantage in NSD; both networks
+matched the amplitude itself about equally. In V1 this amplitude tracked contrast energy more than
+luminance, as expected from the contrast-energy dependence of V1 BOLD responses to natural images
+\citep{kay2013}. The asymmetry between dark and light responses \citep{kremkow2014} is a possible point of
+contact, but our dark-dominance index is close to a mirror of luminance and adds no separate evidence. The
+amplitude structure is a property of the comparison under one convention, and we do not claim that it is a
+physiological gain. The headline of \citet{evalres}, including its dependence on evaluation resolution,
+and the corresponding claim of \citet{leutenegger2026} rest on this convention. Under the ridge readout a
+two-feature-map luminance-and-contrast bank predicted V1 better than every network in both data sets, and
+in NSD the networks reached only \CeilVoneFracMin--\CeilVoneFracMax\% of the lower bound of the noise
+ceiling, which limits what V1 comparisons in these data can reveal about learning rules.
+
+\paragraph{Relation to methodological work on demeaning}
+That removing or keeping the mean of measured patterns changes what RSA measures has been argued with
+simulations \citep{ramirez2017}, by proposing to retain the regional-mean profile explicitly
+\citep{taylor2025}, and by showing that pooling within voxels amplifies activity shared by all sampled
+neurons, which mean removal largely corrects \citep{bossio2025}. Our data give an empirical case in which
+this choice reverses a model ranking, and in which the mechanism follows the shared-component account: the
+component common to all patterns dominates both RDMs, and the network whose RDM is more dominated by its
+own common component is favoured. A different ranking under ridge does not by itself show that an RSA
+ranking is invalid; here the two readouts differ in one quantity, a profile common to all trials, which the
+ridge intercept absorbs and correlation-distance RSA does not. A benchmark may have reasons to keep the
+regional-mean profile \citep{taylor2025}, and which properties a comparison should preserve depends on what
+it is meant to explain \citep{cao2024}.
+
+\paragraph{Reporting checklist}
+For model--brain comparisons with RSA, we recommend reporting the following.
+\begin{enumerate}
+\item The voxel normalisation, and normalise or centre voxel responses within session (or over the evaluated
+  stimuli). Normalising voxels over all trials of an experiment is not equivalent: it leaves a profile common
+  to the analysed trials whenever these come from one session, as in THINGS-720.
+\item The sensitivity of the model ranking to this choice and to the centring of model units.
+\item A replication of the ranking on a second dataset with a different acquisition and normalisation.
+\item Noise ceilings.
+\item Simple image-statistic baselines, such as a luminance-and-contrast bank.
+\item Presentation orders: avoid orders shared across subjects, or model them.
+\item Norm and angular components separately, and a small multiverse of distance measure and normalisation for
+  ranking claims; for benchmark platforms, a fixed primary procedure with supplementary diagnostics for the
+  leading models (the ranking under within-session normalisation and under unit centring) would make the
+  dependence visible without changing the reference score.
+\item How the normalisation statistics of untrained networks were set.
+\end{enumerate}
+
+\paragraph{Limitations}
+The networks are one CIFAR CNN evaluated at one layer per ROI and six ImageNet architectures with one set of
+trained weights each. NSD shows natural scenes and THINGS isolated objects, so the data sets differ in more
+than their normalisation. LO-obj is a constructed ROI. The NSD multiverse missed the prediction that at least half of the distinct analyses favour Backprop by one analysis. All
+models are far below the noise ceiling. In THINGS, presentation positions were taken from the row order of
+the stimulus metadata, the unit of the stored betas is not documented, and sub-01 and sub-02 share order
+and run assignment; THINGS has three subjects. The intervals describe stimulus variation (RSA) and seeds
+(THINGS ridge) or subjects (NSD sign-flip tests); intervals within the multiverse are not corrected for
+multiple comparisons. The THINGS Euclidean contrast and the residual THINGS advantage after the two-sided
+partial are not explained. The banded ridge readout failed its sanity rule and was not interpreted. The
+primary analysis in THINGS was not blind, several of its pre-specified instruments were not implemented
+(Section~\ref{sec:inference}), and \FailedPredictions{} of \TotalPredictions{} evaluated pre-specified
+predictions were not met (Supplementary Section~\ref{app:failed}).

@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+% Supplementary material of the Journal of Neuroscience Methods version. See JNM_NOTES.md.
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{lineno}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[]{main}
+\hypersetup{pdfauthor={Nils Leutenegger}, pdftitle={Supplementary material}}
+
+\input{numbers}
+\setlength{\emergencystretch}{1.5em}
+\let\origparagraph\paragraph
+\renewcommand{\paragraph}[1]{\origparagraph{#1.}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary material for ``Whether untrained networks beat trained ones at V1 depends on a normalisation convention: evidence from two fMRI datasets''}
+\author{Nils Leutenegger}
+\date{}
+
+\begin{document}
+\maketitle
+\linenumbers
+\noindent References to Sections 1--4, Figures 1--6, main-text tables and Appendix~A refer to the main
+article.
+
+\section{Detailed methods}
+\label{app:methods}
+\input{drafts/app_methods_v1}
+\input{drafts/sec_2_7}
+\input{drafts/sec_2_nsd}
+\input{drafts/sec_2_followup}
+
+\section{Initial THINGS analyses in detail}
+\label{app:initial}
+\subsection{Sign flip between RSA and ridge}
+\label{sec:signflip}
+\input{drafts/sec_3_1}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sign_flip.pdf}
+\caption{\textbf{Sign flip between RSA and ridge.} Untrained (uncalibrated BN statistics) minus Backprop at V1 (Conv1) against evaluation resolution; NATIVE inputs left of the dotted line, UPSAMPLED 224\,px (open markers) right. RSA with raw features (circles) and channel-z-scored features (squares): per subject on cross-run pairs, averaged over subjects ($n = 3$) and 5 seeds; bars are 95\% stimulus-bootstrap CIs where computed. Ridge (triangles): median $r$ over reliable voxels, mean over sub-01 and sub-02, error bars SD over seeds ($n = 5$).}
+\label{fig:sign_flip}
+\end{figure}
+
+\subsection{Channel standardization removes gap and slope}
+\label{sec:standardization}
+\input{drafts/sec_3_2}
+\subsection{Analysis multiverse}
+\label{sec:multiverse}
+\input{drafts/sec_3_3}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/multiverse_loc.pdf}
+\caption{\textbf{Analysis multiverse at LOC.} Backprop minus untrained at LOC (Conv3), NATIVE 224\,px, in the 36 cells of the analysis multiverse. Layout, colour scale, dots and frame as in Figure~\ref{fig:multiverse_v1}.}
+\label{fig:multiverse_loc}
+\end{figure}
+
+\subsection{Mean-profile alignment}
+\label{sec:gainaxis}
+\input{drafts/sec_3_4}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/gain.pdf}
+\caption{\textbf{Mean-profile alignment.} (a)~CIFAR CNN: raw-feature RSA at V1 against $c_{\mathrm{align}}$ for the untrained (vermillion) and Backprop (blue) checkpoints; markers code the input condition. (b)~ImageNet models: the same for trained (blue) and untrained (vermillion) networks; markers code the model. (c)~Pearson correlation over stimuli between mean-profile alignment and stimulus mean luminance (orange) or RMS contrast (light blue), for V1 voxels per subject, the CIFAR CNN's conditions and the ImageNet models.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Removing the mean-profile component}
+\label{sec:ablation}
+\input{drafts/sec_3_ablation}
+\subsection{Norm and angular components}
+\label{sec:gaingeometry}
+\input{drafts/sec_3_5}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/separation.pdf}
+\caption{\textbf{Norm and angular components.} Component RSA contrasts with $F$ = center and 95\% stimulus-bootstrap CIs, for the CIFAR CNN (vermillion) and six ImageNet models (blue). Panels from left: V1 norm component, V1 angular component, LOC angular component, and the slope of the V1 angular contrast from 224 to 448\,px for the ImageNet models (green; none for vit\_b\_16). V1: untrained minus trained; LOC: trained minus untrained.}
+\label{fig:separation}
+\end{figure}
+
+\FloatBarrier
+\section{Banded ridge and repeated test images}
+\label{app:banded}
+\subsection{Results}
+\label{sec:thingsfollowup}
+\input{drafts/sec_3_followup}
+\input{drafts/app_banded}
+\FloatBarrier
+\section{NSD details}
+\label{app:nsd}
+\input{drafts/app_nsd_more}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/nsd.pdf}
+\caption{\textbf{NSD per subject.} NSD under its standard normalisation (N-session): untrained minus Backprop at V1 and LO-obj for raw and standardised units with correlation distance, raw units with Euclidean distance, the norm ($N$) and angular ($A$) components ($k = 3$), and the pre-specified ridge readout at $g = 4$ (median $r$). Grey: subj02--08; diamond: subj01 (the pilot); bar: mean over the $n = 8$ subjects.}
+\label{fig:nsd}
+\end{figure}
+
+\input{drafts/app_nsd}
+\FloatBarrier
+\section{Candidate explanations in THINGS}
+\label{app:candidates}
+\label{app:why}
+\input{drafts/app_candidates}
+\input{drafts/app_why}
+\FloatBarrier
+\section{Conventions and response amplitude}
+\label{app:conv}
+\input{drafts/app_conv}
+\FloatBarrier
+\section{Chronology of the follow-up analyses}
+\label{app:chronology}
+\input{drafts/v2tab/chronology}
+\FloatBarrier
+\section{Failed predictions}
+\label{app:failed}
+\input{drafts/app_failed}
+\section{Lower-edge gate}
+\label{app:lowedge}
+\input{drafts/app_lowedge}
+\section{Run-grouped folds}
+\label{app:runfolds}
+\input{drafts/app_runfolds}
+\section{Band-pass inputs}
+\label{app:bandpass}
+\input{drafts/app_bandpass}
+\section{Per-subject results of the primary analysis}
+\label{app:persubject}
+\input{drafts/app_persubject}
+\section{Ridge robustness}
+\label{app:ridgerobust}
+\input{drafts/app_ridgerobust}
+\section{Bootstrap with re-estimated normalisation}
+\label{app:bootnorm}
+\input{drafts/app_bootnorm}
+\section{Ablation on each side}
+\label{app:ablation2x2}
+\input{drafts/app_ablation2x2}
+
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

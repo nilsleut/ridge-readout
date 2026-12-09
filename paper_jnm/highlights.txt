@@ -1,0 +1,7 @@
+Highlights
+
+- Voxel normalisation decides whether untrained CNNs beat trained ones in V1 RSA
+- A response profile shared by all trials lets image amplitude dominate both RDMs
+- A prediction fixed before the analysis was confirmed with raw NSD betas
+- A voxel-wise ridge readout favours the trained network in both fMRI datasets
+- We recommend within-session normalisation and reporting ranking sensitivity

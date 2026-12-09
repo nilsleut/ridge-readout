@@ -1,0 +1,63 @@
+% Methods, compact (Journal of Neuroscience Methods version). Detailed methods: Appendix app:methods.
+\subsection{Data}
+\label{sec:tdata}
+\emph{THINGS-fMRI} \citep{hebart2023}: 3 subjects; 720 evaluation images (one exemplar of each of 720
+concepts, single presentations, all in one session of each subject; the same images for all subjects,
+with presentation order and run assignment identical in sub-01 and sub-02 and different in sub-03) and
+100 test images shown 12 times. ROIs: V1 and LOC from the voxel metadata. RDMs over the 720 images use
+cross-run pairs. \emph{NSD} \citep{allen2022}: 8 subjects; the 515 images every subject saw three times
+(sessions 1--30), single-trial betas in percent signal change; ROIs V1 and LO-obj (constructed from the
+\texttt{lateral} stream ROI and the object-localiser contrast); patterns are the mean of the three
+presentations ($k = 3$) or single presentations ($k = 1$, excluding pairs from the same run). Details:
+Supplementary Section~\ref{app:methods}.
+
+\subsection{Ethics}
+\label{sec:ethics}
+This study reports secondary analyses of two public, de-identified human fMRI datasets (THINGS-fMRI and the Natural Scenes Dataset), whose collection was approved by the ethics boards of the original studies. No new data were collected. NSD was used under its data access agreement.
+
+\subsection{Models}
+The CIFAR CNN \citep{evalres} was trained on CIFAR-10 \citep{krizhevsky2009} with Backprop and other rules
+(5 seeds each); the untrained network keeps its initial weights and uncalibrated batch-normalisation
+statistics. Features are the globally average-pooled (GAP) outputs of Conv1 (V1) and Conv3 (LOC) at
+224\,px. Six ImageNet architectures, trained and untrained, were evaluated as a generalisation check
+(Supplementary Sections~\ref{app:initial} and~\ref{app:nsd}).
+
+\subsection{RSA and ridge readout}
+The paper cell is the RSA convention of \citet{evalres}: correlation distance on raw GAP features and on
+the beta patterns of all ROI voxels, Spearman correlation between the RDMs, per subject, then averaged;
+$\Delta$ is untrained minus Backprop (mean over seeds). The multiverse crosses unit normalisation
+$F \in \{$raw, center, scale, z$\}$, distance $D \in \{$correlation, cosine, Euclidean$\}$ and voxel
+normalisation $B$ (the data set's own, centred or z-scored over the evaluated images); its 36 cells form
+28 distinct analyses because Euclidean distance is invariant to centring. The ridge readout maps the Conv1
+map pooled to a $g \times g$ grid, $g \in \{1, 2, 4, 8\}$, to each reliable V1 voxel (split-half
+reliability above 0.2) with nested cross-validation and regularisation chosen by inner-fold mean squared
+error, scored by the median over voxels of the out-of-fold Pearson $r$. A luminance-and-contrast bank
+(two feature maps pooled to the same grid) served as control.
+
+\input{drafts/sec_2_conv}
+\input{drafts/sec_2_amp}
+
+\subsection{Inference}
+For RSA in THINGS, intervals are 95\% percentile intervals of 1000 stimulus-bootstrap resamples; in NSD,
+the 8-subject mean is bootstrapped over images and tested with a one-sided sign-flip test over subjects
+(256 assignments). For THINGS ridge, the unit of inference is the training seed ($n = 5$, one-sided exact
+sign-flip test). Counts of cells or models are descriptive.
+
+\subsection{Prediction protocol}
+\label{sec:tprotocol}
+The ridge readout followed a written analysis plan with a frozen configuration; its criteria were fixed
+before the analysis. All other analyses were developed one after another; for each analysis, predictions, decision
+rules and interpretation rules were committed to version control before its scripts were written and run,
+and, where new data were needed, before the data were loaded (Supplementary Section~\ref{app:chronology}). The initial analyses comprised the pre-specified plan and the exploratory THINGS analyses; the follow-up analyses added banded ridge, the repeated test images, NSD and the normalisation conventions. Analyses and predictions are described in words in the text; \ref{app:ids} (Table~\ref{tab:identifiers}) maps each analysis and the identifiers of its predictions to its file of predictions and rules, to the commit that added the file, and to the predictions ledger. In NSD, the
+predictions on the norm and angle components were evaluated only on the seven subjects not used in the pilot, and
+the predictions on raw betas were committed before the raw betas were loaded. Every prediction is
+reported as met or not met, and every interpretation rule with its literal outcome; the ledger of all predictions, with the commit of each amendment, is part of the code repository (Data availability), and the predictions that were not met are listed in Supplementary Section~\ref{app:failed}.
+
+\subsection{Use of AI tools}
+\label{sec:aitools}
+Claude (Anthropic), a large language model used through Claude Code (model versions:
+\mbox{<HIER} \mbox{MODELLVERSIONEN} \mbox{EINSETZEN>}), suggested and refined analyses and decision rules
+and wrote and ran the analysis code and the scripts that draw the figures from the stored aggregated
+results. All figures are data visualisations computed by these scripts; none contains AI-generated
+imagery. The analysis and figure code, its configuration and the commit history are in the code repository
+(Data availability), so every analysis and figure can be reproduced from the code.

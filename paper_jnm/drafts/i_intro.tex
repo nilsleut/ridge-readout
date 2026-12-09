@@ -1,0 +1,45 @@
+% Introduction (Journal of Neuroscience Methods version): methods and reporting framing. All numbers via macros.
+Representational similarity analysis (RSA) summarises a system by the dissimilarities between its
+responses to a set of stimuli and compares these summaries directly, without fitting a mapping
+\citep{kriegeskorte2008}. It is widely used to rank computational models by their correspondence with fMRI
+responses. Before the dissimilarities are computed, the voxel responses are normalised in one of several ways
+(raw betas, z-scored over all trials of an experiment, z-scored within session), and the model units are
+used raw or centred; papers often do not state these choices. This study asks which analysis decision
+determines the ranking of models in RSA, and how it should be reported.
+
+Correlation distance across units is not invariant to constant offsets of individual units over the
+stimulus set, and the same holds for voxels. Methodological work has shown that removing or keeping the
+mean of measured patterns changes what RSA measures: demeaning can produce ``representational confusion''
+\citep{ramirez2017}, the regional-mean response profile carries information that standard RSA discards
+\citep{taylor2025}, and averaging over neurons within voxels amplifies activity shared by all sampled
+neurons, which mean removal largely corrects \citep{bossio2025}; centring is also explicit in related
+similarity measures \citep{kornblith2019}, and the dissimilarity measure affects the reliability of RSA
+\citep{walther2016, diedrichsen2017}. Whether such choices reverse the ranking of candidate models has
+rarely been tested.
+
+We use as a test case the report that networks with random, untrained weights rival trained networks as
+models of visual cortex, in some reports exceeding them \citep{truzzi2020, kazemian2025}.
+\citet{evalres} reported such a result in THINGS fMRI \citep{hebart2023}: an untrained network with
+uncalibrated batch-normalisation statistics exceeded a backpropagation-trained network at V1 when images were
+evaluated at 224\,px, but not at 32\,px, the training resolution; a related claim appears in
+\citet{leutenegger2026}. Both analyses used one convention: globally pooled features, correlation distance
+between units, and voxel responses z-scored over all trials of the experiment. We compare this ranking with a
+pre-specified ridge readout, vary the analysis in a multiverse \citep{steegen2016}, replicate it in the
+Natural Scenes Dataset \citep[NSD;][]{allen2022}, and isolate the voxel normalisation that produces it. Every
+prediction was fixed before its analysis and is reported, including the \FailedPredictions{} of
+\TotalPredictions{} that were not met.
+
+\paragraph{Summary of evidence} (a)~A prediction fixed before the analysis, that raw NSD betas would produce
+the untrained advantage, was confirmed: $\Delta = \CvNsdNrawVoneRawCorrKOne$, positive in
+\CvNsdNrawVoneRawCorrKOnePos{} of 8 subjects (sign-flip $p = \CvNsdNrawVoneRawCorrKOneP$), against
+$\CvNsdNsessionVoneRawCorrKOne$ under the NSD standard normalisation (Section~\ref{sec:conventions};
+Fig.~\ref{fig:key}a). (b)~Removing the per-image amplitude structure from both representational
+dissimilarity matrices reduced this advantage from $\PbNsdNrawVoneKOneNone$ to $\PbNsdNrawVoneKOneSum$, with
+$\Delta \leq +0.020$ in \PbNsdNrawVoneKOneSumLe{} of 8 subjects (Section~\ref{sec:amplitude};
+Fig.~\ref{fig:key}b). (c)~The pre-specified ridge readout placed the trained network ahead at every pooling
+grid in THINGS ($\Delta = \PreregRandBpGFour$ at $g = 4$, \PreregRandBpGFourPos{} of 5 seeds positive) and
+in NSD ($\NsdRidgeVoneGFour$, \NsdRidgeVoneGFourNeg{} of 8 subjects negative) (Section~\ref{sec:tridge};
+Fig.~\ref{fig:key}c). (d)~Of the \MultiDistinct{} distinct analyses of the V1 multiverse, \MultiDistinctPos{}
+favoured the untrained and \MultiDistinctNeg{} the trained network in THINGS; in NSD under its standard
+normalisation none favoured the untrained network, and with raw betas only \MvNrawAbove{}, the paper cell
+(Sections~\ref{sec:tmulti} and~\ref{sec:nsdmultiverse}; Fig.~\ref{fig:key}d).

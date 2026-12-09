@@ -59,3 +59,13 @@ paper_imagneuro/*.pdf
 paper_imagneuro/build/
 paper_imagneuro/wordcount/
 paper_imagneuro/__pycache__/
+paper_jnm/*.aux
+paper_jnm/*.bbl
+paper_jnm/*.blg
+paper_jnm/*.log
+paper_jnm/*.out
+paper_jnm/*.pdf
+paper_jnm/build/
+paper_jnm/wordcount/
+paper_jnm/__pycache__/
+paper_jnm/*.spl

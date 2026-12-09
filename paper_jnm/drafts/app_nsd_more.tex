@@ -1,0 +1,21 @@
+\subsection{Norm and angular components}
+\label{sec:nsdcomponents}
+In the subj01 pilot the untrained network was ahead under Euclidean distance ($\PilotVoneRawEuclidean$,
+Table~\ref{tab:nsdpilot}). The predictions written on this basis and tested on subj02--08 were not met for
+the Euclidean cell (Q1: $\NsdHeldVoneKThreeRawEuclidean$, \NsdHeldVoneKThreeRawEuclideanPos{} of 7
+positive) or for the norm component (Q2: $\NsdHeldVoneKThreeCenterN$, \NsdHeldVoneKThreeCenterNPos{} of 7),
+and were met for the angular component at V1 (Q3: $\NsdHeldVoneKThreeCenterA$,
+\NsdHeldVoneKThreeCenterANeg{} of 7 negative, $p = \NsdHeldVoneKThreeCenterAPn$) and at LO-obj (Q4:
+$\NsdHeldLoobjKThreeCenterA$, \NsdHeldLoobjKThreeCenterANeg{} of 7). The norm hypothesis motivated by subj01
+was thus not replicated.
+
+\subsection{ImageNet models, resolution and noise ceiling}
+\label{sec:nsdceiling}
+All six ImageNet architectures had trained ahead of untrained at V1 in the angular component (I1 met;
+$\Delta$ from $\ImnVoneAMin$ to $\ImnVoneAMax$) and in the paper cell (I2 met; $\ImnVoneRawCorrMin$ to
+$\ImnVoneRawCorrMax$; Table~\ref{tab:nsdimagenet}). Reported without prediction, the CIFAR CNN's paper-cell
+contrast was negative at every evaluation resolution from 32 to 224\,px (slope
+$S = \ResRawSlope$ [$\ResRawSlopeLo$, $\ResRawSlopeHi$]; Table~\ref{tab:nsdres}). The leave-one-subject-out
+lower bound of the noise ceiling at V1 was \CeilVoneKThree{} at $k = 3$ and \CeilVoneKOne{} at $k = 1$,
+against \CeilThingsLoso{} in THINGS-720; both networks reached \CeilVoneFracMin--\CeilVoneFracMax\% of the
+NSD bound (Table~\ref{tab:nsdceil}).
