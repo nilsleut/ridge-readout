@@ -32,7 +32,7 @@ supplied on 2026-12-09; the quotes below are verbatim from that text.
 | Competing interests | "The declarations tool should always be completed." "Authors with no competing interests to declare should select the option "I have nothing to declare."" The tool produces a Word document to upload. | section "Declaration of competing interest"; declarations tool to be completed at submission |
 | Acknowledgements | "Acknowledgments should be placed in a separate section that appears directly before the reference list." | directly before References |
 | Ethics | "All studies involving human participants require a statement that details any ethical approval(s) ... If ethical approval is not required ... the statement must explain why the study is exempt". | Section 2.2 Ethics (secondary analysis of public de-identified datasets) |
-| Title page | "Affiliations ... Ensure that you provide the full name and postal address of each affiliation, including the country name." "The email address of the corresponding author must be included on the title page". | "Independent researcher, Zug, Switzerland"; e-mail; ORCID as footnote |
+| Title page | "Affiliations ... Ensure that you provide the full name and postal address of each affiliation, including the country name." "The email address of the corresponding author must be included on the title page". | "Independent researcher, 6300 Zug, Switzerland" (no street); e-mail; ORCID as footnote |
 | Peer review | "This journal follows a single anonymized review process." | not anonymised |
 | Suggested reviewers | not mentioned in the supplied text | -- |
 | Fees | Publishing options: "Journal of Neuroscience Methods offers authors two choices to publish their research: Open access ... Subscription". Subscription: "No open access publication fee." Open access: "The Article Publishing Charge for this journal is: ... All articles USD 3680". Colour: "If you submit usable color figures with your accepted article, we will ensure that they appear in color online." No page charges are mentioned. Subscription self-archiving: "This journal has an embargo period of 18 months for self-archiving." | **Subscription option (no fee).** |
@@ -56,16 +56,19 @@ From `paper_jnm/`: `pdflatex supplement`, `pdflatex main`, `bibtex supplement`, 
 `main.pdf` to `build/jnm_manuscript.pdf` and `supplement.pdf` to `build/jnm_supplement.pdf`; figures for upload
 in `build/figures/Figure_<n>.pdf` (order of appearance). Figure 1: `python paper_jnm/make_key_evidence.py`;
 Appendix A: `python paper_jnm/make_identifiers.py`; word count: `python paper_jnm/wordcount.py`.
+Upload package: `python paper_jnm/make_source_zip.py` writes `build/jnm_source.zip` (sources of manuscript and
+supplement, `drafts/`, `numbers.tex`, `refs.bib`, both `.bbl`, figures, `elsarticle.cls`, `elsarticle-harv.bst`,
+README with the build order); tested in an empty folder on 2026-12-09: 18 and 30 pages, 0 errors.
 `build/` and `wordcount/` are not tracked.
 
 ## Open points
 
-- AI model versions: placeholder "<HIER MODELLVERSIONEN EINSETZEN>" in Section 2.9 and in the declaration.
+- AI model versions: placeholder "<DEINE VERSIONEN>" in Section 2.9 and in the declaration (to be filled in by the author).
 - Citations: the GenAI policy requires checking all sources ("AI-generated references can be incorrect or
   fabricated"); references were checked automatically against Crossref, not yet by the author.
 - Scope: reanalysis of public datasets is considered only with "rigorous benchmarking or comparison of
   methods"; the cover letter argues this explicitly.
-- Postal address of the affiliation: the guide asks for the full postal address; only city and country given.
+- Postal address of the affiliation: postcode, city and country given, no street.
 - Declarations tool (competing interests) to be completed in the submission system.
 - Figures are multi-panel; the guide discourages "Multiple images or graphs combined into one file" except for
   images "intended to be compared to each other".
