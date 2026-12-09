@@ -63,7 +63,11 @@ README with the build order); tested in an empty folder on 2026-12-09: 18 and 30
 
 ## Open points
 
-- AI model versions: placeholder "<DEINE VERSIONEN>" in Section 2.9 and in the declaration (to be filled in by the author).
+- AI model versions (Section 2.9 and declaration): Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5,
+  accessed October--December 2026, as recorded in the local Claude Code transcripts of this repository
+  (claude-opus-5-5 2026-10-03 to 2026-12-09, claude-sonnet-5-5 2026-10-15 to 2026-10-16, claude-haiku-5-5
+  for subtasks 2026-11-22 to 2026-12-08). Work before the import of 2026-10-03 is not covered by these
+  transcripts.
 - Citations: the GenAI policy requires checking all sources ("AI-generated references can be incorrect or
   fabricated"); references were checked automatically against Crossref, not yet by the author.
 - Scope: reanalysis of public datasets is considered only with "rigorous benchmarking or comparison of
